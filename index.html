@@ -28,7 +28,8 @@ a{color:inherit}
 .side h1 span{display:block;font-weight:300;color:var(--lav)}
 .side .role{color:var(--muted);margin:0 0 40px;font-size:1rem;line-height:1.5}
 nav a{display:block;padding:7px 0 7px 18px;text-decoration:none;border-left:3px solid var(--rule);color:var(--muted)}
-nav a:hover,nav a:focus-visible{border-color:var(--pink);color:var(--ink);outline:none}
+nav a{transition:padding-left .22s ease,border-color .22s ease,color .22s ease,background .22s ease}
+nav a:hover,nav a:focus-visible,nav a.active{border-color:var(--pink);color:var(--ink);padding-left:24px;outline:none}
 .side address{font-style:normal;font-size:.95rem;color:var(--muted);line-height:1.8}
 .side address a{text-decoration:none;color:var(--ink)}
 .side address a:hover{color:var(--pink)}
@@ -58,6 +59,50 @@ h2::before{content:"//";color:var(--pink);font:400 1.1rem "JetBrains Mono",monos
 .lang div{display:flex;justify-content:space-between;margin-bottom:6px}
 .track{height:12px;border-radius:99px;background:var(--rule);overflow:hidden}
 .track i{display:block;height:100%;border-radius:99px;width:var(--w)}
+.chips li{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.chips li:hover{transform:translateY(-5px);box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 10%,transparent)}
+.item{transition:transform .25s ease,border-color .25s ease}
+.item:hover{transform:translateX(8px);border-color:var(--pink)}
+.scroll-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:20;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--pink),var(--lav),var(--sky));box-shadow:0 0 12px color-mix(in srgb,var(--pink) 50%,transparent)}
+h2::after{content:"";width:44px;height:2px;margin-left:2px;background:var(--rule);transform-origin:left;transition:width .55s ease,background .55s ease}
+section.visible h2::after{width:74px;background:var(--pink)}
+@media (prefers-reduced-motion:no-preference){
+  .motion-ready .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+  .motion-ready .reveal.visible{opacity:1;transform:translateY(0)}
+  .motion-ready .editor{--scroll-shift:0px}
+  .motion-ready .editor.reveal{transform:translateY(calc(20px + var(--scroll-shift))) scale(.985)}
+  .motion-ready .editor.reveal.visible{transform:translateY(var(--scroll-shift)) scale(1)}
+  .motion-ready main section{transition-delay:var(--section-delay,0s)}
+  .motion-ready main section:nth-of-type(1){--section-delay:.02s}
+  .motion-ready main section:nth-of-type(2){--section-delay:.05s}
+  .motion-ready main section:nth-of-type(3){--section-delay:.08s}
+  .motion-ready main section:nth-of-type(4){--section-delay:.11s}
+  .motion-ready main section:nth-of-type(5){--section-delay:.14s}
+  .motion-ready main section:nth-of-type(6){--section-delay:.17s}
+  .motion-ready main .item{opacity:0;transform:translateX(-24px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.75,.25,1),border-color .25s ease}
+  .motion-ready main .item.visible{opacity:1;transform:translateX(0)}
+  .motion-ready main .item:nth-of-type(2){transition-delay:.1s}
+  .motion-ready main .item:nth-of-type(3){transition-delay:.2s}
+  .motion-ready main .lang{opacity:0;transform:translateX(-18px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.75,.25,1)}
+  .motion-ready main .lang.visible{opacity:1;transform:translateX(0)}
+  .motion-ready .editor{animation:editorIn .8s cubic-bezier(.2,.75,.25,1) both}
+  .motion-ready .side h1{animation:titleIn .7s cubic-bezier(.2,.75,.25,1) both}
+  .motion-ready .side .role{animation:titleIn .7s .12s cubic-bezier(.2,.75,.25,1) both}
+  .motion-ready nav a{animation:titleIn .5s both}
+  .motion-ready nav a:nth-child(1){animation-delay:.18s}.motion-ready nav a:nth-child(2){animation-delay:.23s}
+  .motion-ready nav a:nth-child(3){animation-delay:.28s}.motion-ready nav a:nth-child(4){animation-delay:.33s}
+  .motion-ready nav a:nth-child(5){animation-delay:.38s}.motion-ready nav a:nth-child(6){animation-delay:.43s}
+  .motion-ready .track i{transform-origin:left;animation:fillBar 1s .25s cubic-bezier(.2,.75,.25,1) both}
+  .motion-ready .chips li{opacity:0;animation:chipIn .45s cubic-bezier(.2,.75,.25,1) both}
+  .motion-ready .chips li:nth-child(2){animation-delay:.07s}.motion-ready .chips li:nth-child(3){animation-delay:.14s}
+  .motion-ready .chips li:nth-child(4){animation-delay:.21s}.motion-ready .chips li:nth-child(5){animation-delay:.28s}
+  .motion-ready .chips li:nth-child(6){animation-delay:.35s}.motion-ready .chips li:nth-child(7){animation-delay:.42s}
+  .motion-ready .chips li:nth-child(8){animation-delay:.49s}.motion-ready .chips li:nth-child(9){animation-delay:.56s}
+  @keyframes titleIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes editorIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes fillBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes chipIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
   .side{position:static;height:auto;gap:28px;padding:40px 24px;border-right:0;border-bottom:1px solid var(--rule)}
@@ -72,6 +117,7 @@ h2::before{content:"//";color:var(--pink);font:400 1.1rem "JetBrains Mono",monos
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="layout">
   <aside class="side">
     <div>
@@ -166,5 +212,64 @@ h2::before{content:"//";color:var(--pink);font:400 1.1rem "JetBrains Mono",monos
     </section>
   </main>
 </div>
+<script>
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.body.classList.add("motion-ready");
+
+  document.querySelectorAll(".editor, main section, main .item, main .lang").forEach((element) => {
+    element.classList.add("reveal");
+  });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+  document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+  const navLinks = [...document.querySelectorAll("nav a")];
+  const sections = [...document.querySelectorAll("main section")];
+  const progress = document.querySelector(".scroll-progress");
+  const editor = document.querySelector(".editor");
+  let scrollTicking = false;
+
+  function updateScrollMotion() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progressValue = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    progress.style.transform = `scaleX(${progressValue})`;
+
+    if (window.innerWidth > 860 && editor) {
+      const editorRect = editor.getBoundingClientRect();
+      const viewportCenter = window.innerHeight / 2;
+      const distance = Math.max(-1, Math.min(1, (editorRect.top + editorRect.height / 2 - viewportCenter) / window.innerHeight));
+      editor.style.setProperty("--scroll-shift", `${distance * -6}px`);
+    }
+
+    const marker = window.innerHeight * 0.35;
+    let activeSection = sections[0];
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= marker) activeSection = section;
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === "#" + activeSection.id);
+    });
+
+    scrollTicking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      requestAnimationFrame(updateScrollMotion);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+
+  updateScrollMotion();
+}
+</script>
 </body>
 </html>
