@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jamil Taib – IT Graduate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4fb; --panel:#ffffff; --ink:#221e33; --muted:#625d78; --rule:#dcd7ea;
+  --pink:#d6336c; --peach:#b8620b; --sky:#0b7ab0; --lav:#6c4bd8; --mint:#0d8a5b; --code:#ece8f8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#16131f; --panel:#1e1a2c; --ink:#ece9f6; --muted:#a29db8; --rule:#2e2943; --pink:#ff7aa8; --peach:#ffc58a; --sky:#7fd6ff; --lav:#b9a4ff; --mint:#8ff0c0; --code:#110f19; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#16131f; --panel:#1e1a2c; --ink:#ece9f6; --muted:#a29db8; --rule:#2e2943; --pink:#ff7aa8; --peach:#ffc58a; --sky:#7fd6ff; --lav:#b9a4ff; --mint:#8ff0c0; --code:#110f19; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7;font-size:17px}
+ul{list-style:none;margin:0;padding:0}
+a{color:inherit}
+.layout{display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:56px 36px;background:var(--panel);border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between}
+.side h1{font-size:2.8rem;line-height:1.02;margin:0 0 12px;font-weight:800;letter-spacing:-.03em}
+.side h1 span{display:block;font-weight:300;color:var(--lav)}
+.side .role{color:var(--muted);margin:0 0 40px;font-size:1rem;line-height:1.5}
+nav a{display:block;padding:7px 0 7px 18px;text-decoration:none;border-left:3px solid var(--rule);color:var(--muted)}
+nav a:hover,nav a:focus-visible{border-color:var(--pink);color:var(--ink);outline:none}
+.side address{font-style:normal;font-size:.95rem;color:var(--muted);line-height:1.8}
+.side address a{text-decoration:none;color:var(--ink)}
+.side address a:hover{color:var(--pink)}
+main{padding:56px clamp(22px,5vw,80px) 80px;max-width:900px}
+.editor{background:var(--code);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-bottom:72px}
+.bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--rule);align-items:center;color:var(--muted);font:400 .82rem "JetBrains Mono",monospace}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--pink)}
+.bar i:nth-child(2){background:var(--peach)} .bar i:nth-child(3){background:var(--mint)}
+.bar span{margin-left:10px}
+pre{margin:0;padding:22px 24px;overflow-x:auto;font:400 .95rem/1.8 "JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--ink)}
+.k{color:var(--pink)} .s{color:var(--peach)} .f{color:var(--sky)} .p{color:var(--lav)} .b{color:var(--mint)} .c{color:var(--muted)}
+section{margin-bottom:64px}
+h2{font-size:1.9rem;margin:0 0 20px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:14px}
+h2::before{content:"//";color:var(--pink);font:400 1.1rem "JetBrains Mono",monospace}
+.lead{font-size:1.25rem;line-height:1.7;max-width:58ch;margin:0}
+.item{padding-left:22px;border-left:3px solid var(--lav);margin-bottom:26px}
+.item b{display:block;font-size:1.2rem;font-weight:600;line-height:1.4}
+.item span{display:block;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:8px 18px;border-radius:8px;border:1.5px solid var(--rule);background:var(--panel);font-weight:400}
+.chips.sk li:nth-child(5n+1){border-color:var(--pink)}
+.chips.sk li:nth-child(5n+2){border-color:var(--sky)}
+.chips.sk li:nth-child(5n+3){border-color:var(--mint)}
+.chips.sk li:nth-child(5n+4){border-color:var(--peach)}
+.chips.sk li:nth-child(5n){border-color:var(--lav)}
+.lang{margin-bottom:18px;max-width:520px}
+.lang div{display:flex;justify-content:space-between;margin-bottom:6px}
+.track{height:12px;border-radius:99px;background:var(--rule);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;width:var(--w)}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;height:auto;gap:28px;padding:40px 24px;border-right:0;border-bottom:1px solid var(--rule)}
+  nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:24px}
+  nav a{border-left:0;padding:4px 0}
+  .side h1{font-size:3rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cursor{animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div>
+      <h1>Jamil<span>Taib</span></h1>
+      <p class="role">Information Technology graduate in Erbil</p>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#languages">Languages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <address>
+      <a href="mailto:jamil.taib22@gmail.com">jamil.taib22@gmail.com</a><br>
+      <a href="tel:+9647817012155">+964 781 701 2155</a><br>
+      Hawlery Nwe, Erbil, Iraq
+    </address>
+  </aside>
+
+  <main>
+    <div class="editor" role="img" aria-label="Short profile written as code">
+      <div class="bar"><i></i><i></i><i></i><span>jamil.js</span></div>
+<pre><span class="k">const</span> <span class="f">jamil</span> = {
+  <span class="p">degree</span>: <span class="s">"BSc Information Technology"</span>,
+  <span class="p">university</span>: <span class="s">"Salahaddin University"</span>,
+  <span class="p">graduated</span>: <span class="b">true</span>,
+  <span class="p">it</span>: <span class="s">"Hewa Group, 1 year"</span>,
+  <span class="p">languages</span>: [<span class="s">"Kurdish"</span>, <span class="s">"English"</span>, <span class="s">"Arabic"</span>],
+  <span class="p">city</span>: <span class="s">"Erbil"</span>,
+  <span class="p">learning</span>: <span class="b">true</span><span class="cursor">▌</span>
+};</pre>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p class="lead">I work well independently and stay relaxed within a group. My experience and understanding help me and the people around me solve complex problems. I’m confident, and I’m always gathering more information and learning more.</p>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="item">
+        <b>Bachelor of Science in Information Technology</b>
+        <span>College of Science, Salahaddin University, Erbil, Iraq</span>
+        <span>Graduated</span>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="item">
+        <b>IT, Hewa Group (Akad Brick)</b>
+        <span>1 year</span>
+      </div>
+      <div class="item">
+        <b>Market sales</b>
+        <span>8 months</span>
+      </div>
+      <div class="item"><b>Online work</b></div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="chips sk">
+        <li>Written and oral communication</li>
+        <li>Conceptual and analytical thinking</li>
+        <li>Interpersonal skills</li>
+        <li>Honesty at work</li>
+        <li>Courteous manner</li>
+        <li>Microsoft services</li>
+        <li>Networking (basic)</li>
+        <li>Design</li>
+        <li>Media management</li>
+      </ul>
+      <h2 style="margin-top:44px">Personality</h2>
+      <ul class="chips">
+        <li>Organized</li><li>Steady</li><li>Peaceful</li><li>Coworker</li><li>Hard worker</li><li>Communicative</li><li>Punctual</li>
+      </ul>
+    </section>
+
+    <section id="languages">
+      <h2>Languages</h2>
+      <div class="lang"><div><span>Kurdish</span><span>10/10</span></div><div class="track"><i style="--w:100%;background:var(--mint)"></i></div></div>
+      <div class="lang"><div><span>English</span><span>7/10</span></div><div class="track"><i style="--w:70%;background:var(--sky)"></i></div></div>
+      <div class="lang"><div><span>Arabic</span><span>5/10</span></div><div class="track"><i style="--w:50%;background:var(--pink)"></i></div></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lead">Email <a href="mailto:jamil.taib22@gmail.com">jamil.taib22@gmail.com</a> or call <a href="tel:+9647817012155">+964 781 701 2155</a>.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
